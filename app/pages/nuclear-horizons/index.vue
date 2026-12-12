@@ -16,37 +16,31 @@ useSeoMeta({
 
 <template>
   <div>
-    <section class="page-hero">
-      <div class="container container--reading">
-        <h1>Nuclear Horizons</h1>
-        <p>A platform for scientific ideas, research perspectives and news from India’s nuclear-physics community.</p>
-      </div>
-    </section>
+    <header class="container bulletin-masthead">
+      <h1>Nuclear Horizons</h1>
+      <p>A bulletin of the Indian Nuclear Physics Association</p>
+    </header>
 
-    <section class="section">
-      <div class="container publication-page-intro">
-        <div>
-          <h2>Ideas, research and community news</h2>
-          <p class="lead">Nuclear Horizons is a bulletin of the Indian Nuclear Physics Association.</p>
-          <dl class="publication-facts">
-            <div><dt>Publication contact</dt><dd><a :href="`mailto:${publicContact.email}`">{{ publicContact.email }}</a></dd></div>
-          </dl>
-          <div class="publication-actions">
-            <NuxtLink class="text-link" to="/nuclear-horizons/archive">Browse the issue archive <span aria-hidden="true">→</span></NuxtLink>
-            <NuxtLink class="text-link" to="/contact">Ask about submitting a manuscript <span aria-hidden="true">→</span></NuxtLink>
-            <a class="text-link" href="#editorial-board">Meet the editorial board <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <p v-if="status === 'pending'" class="placeholder-notice" role="status">Loading the latest issue…</p>
-        <div v-else-if="error" class="publication-state" role="alert">
-          <h2>The latest issue could not be loaded</h2>
-          <p>Please try again. Published issues remain available through the archive when the service is restored.</p>
-          <button class="button button--navy" type="button" @click="refresh()">Try again</button>
-        </div>
-        <PublicationIssueCard v-else-if="latestIssue" :issue="latestIssue" />
-        <PlaceholderNotice v-else message="No Nuclear Horizons issue is currently published." />
+    <section class="container bulletin-latest" aria-label="Latest issue">
+      <p v-if="status === 'pending'" class="placeholder-notice" role="status">Loading the latest issue…</p>
+      <div v-else-if="error" class="publication-state" role="alert">
+        <h2>The latest issue could not be loaded</h2>
+        <p>Please try again. Published issues remain available through the archive when the service is restored.</p>
+        <button class="button button--navy" type="button" @click="refresh()">Try again</button>
       </div>
+      <PublicationIssueCard v-else-if="latestIssue" :issue="latestIssue" featured>
+        <template #description>
+          <p>A platform for scientific ideas, research perspectives and news from India’s nuclear-physics community.</p>
+        </template>
+      </PublicationIssueCard>
+      <PlaceholderNotice v-else message="No Nuclear Horizons issue is currently published." />
+
+      <nav class="bulletin-links" aria-label="Publication links">
+        <NuxtLink class="text-link" to="/nuclear-horizons/archive">Browse the issue archive →</NuxtLink>
+        <a class="text-link" href="#editorial-board">Editorial board ↓</a>
+        <NuxtLink class="text-link" to="/contact">Manuscript enquiries →</NuxtLink>
+        <a :href="`mailto:${publicContact.email}`">{{ publicContact.email }}</a>
+      </nav>
     </section>
 
     <section class="section section--subtle" aria-labelledby="editorial-board">
@@ -89,10 +83,23 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.publication-actions {
-  display: grid;
-  justify-items: start;
-  gap: 0.6rem;
+.bulletin-latest {
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  container-type: inline-size;
+}
+
+.bulletin-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  gap: 0.5rem 2rem;
+}
+
+.bulletin-links a {
+  padding-block: 0.4rem;
 }
 
 .publication-state {

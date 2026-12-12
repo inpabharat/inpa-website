@@ -13,31 +13,37 @@ useSeoMeta({
 
 <template>
   <div>
-    <section class="page-hero">
-      <div class="container container--reading">
-        <h1>Nuclear Horizons archive</h1>
-        <p>Browse published issues and download each complete bulletin as a PDF.</p>
-      </div>
-    </section>
+    <header class="container bulletin-masthead">
+      <NuxtLink class="text-link archive-back" to="/nuclear-horizons">← Nuclear Horizons</NuxtLink>
+      <h1>Nuclear Horizons archive</h1>
+      <p>Browse published issues and download each complete bulletin as a PDF.</p>
+    </header>
 
-    <section class="section">
-      <div class="container">
-        <p v-if="status === 'pending'" class="placeholder-notice" role="status">Loading published issues…</p>
-        <div v-else-if="error" class="archive-state" role="alert">
-          <h2>The archive could not be loaded</h2>
-          <p>Please try again in a moment.</p>
-          <button class="button button--navy" type="button" @click="refresh()">Try again</button>
-        </div>
-        <div v-else-if="issues.length" class="issue-grid">
-          <PublicationIssueCard v-for="issue in issues" :key="issue.id" :issue="issue" heading-level="h2" />
-        </div>
-        <PlaceholderNotice v-else message="No Nuclear Horizons issues are currently published." />
+    <section class="container archive-list" aria-label="Published issues">
+      <p v-if="status === 'pending'" class="placeholder-notice" role="status">Loading published issues…</p>
+      <div v-else-if="error" class="archive-state" role="alert">
+        <h2>The archive could not be loaded</h2>
+        <p>Please try again in a moment.</p>
+        <button class="button button--navy" type="button" @click="refresh()">Try again</button>
       </div>
+      <div v-else-if="issues.length">
+        <PublicationIssueCard v-for="issue in issues" :key="issue.id" :issue="issue" heading-level="h2" />
+      </div>
+      <PlaceholderNotice v-else message="No Nuclear Horizons issues are currently published." />
     </section>
   </div>
 </template>
 
 <style scoped>
+.archive-back {
+  margin-bottom: 0.75rem;
+}
+
+.archive-list {
+  container-type: inline-size;
+  padding-block: 0.5rem var(--section-space);
+}
+
 .archive-state {
   max-width: 44rem;
   padding: clamp(1.25rem, 4vw, 2.5rem);
